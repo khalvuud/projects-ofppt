@@ -1,0 +1,95 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f4efe7;
+  background:
+    radial-gradient(circle at top, rgba(223, 155, 70, 0.28), transparent 35%),
+    linear-gradient(135deg, #1a1410 0%, #241811 45%, #120e0b 100%);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+
+.app-shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+.sidebar {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 32px 24px; border-right: 1px solid rgba(255,255,255,.08);
+  background: rgba(16,12,9,.72); backdrop-filter: blur(14px);
+}
+.brand-kicker, .page-eyebrow {
+  margin: 0 0 8px; color: #f0aa52; font-size: .84rem; text-transform: uppercase; letter-spacing: .16em;
+}
+.nav-links { display: grid; gap: 12px; margin: 32px 0; }
+.nav-links a, .ghost-btn {
+  padding: 12px 14px; border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px; background: rgba(255,255,255,.03); transition: .2s ease;
+}
+.nav-links a:hover, .nav-links a.active, .ghost-btn:hover {
+  border-color: rgba(240,170,82,.5); background: rgba(240,170,82,.12);
+}
+.sidebar-user { display: grid; gap: 8px; }
+.sidebar-user p, .sidebar-user span, .page-copy, .detail-row p, .response-card p { margin: 0; }
+.sidebar-user span { color: #c8bfb5; font-size: .92rem; }
+
+.main-content, .auth-shell { padding: 32px; }
+.auth-shell { display: grid; place-items: center; min-height: 100vh; }
+.page-stack, .list-grid, .form-grid, .response-list { display: grid; gap: 16px; }
+
+.hero-card, .panel, .auth-card, .stat-card, .list-card {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
+}
+.hero-card, .panel, .auth-card { padding: 24px; }
+.auth-card { width: min(100%, 460px); }
+
+.hero-card, .section-heading, .panel-head, .list-card-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.stat-card { padding: 20px; }
+.stat-card span { display: block; color: #ccbba8; margin-bottom: 10px; }
+.stat-card strong { font-size: 2rem; }
+
+.primary-btn, .danger-btn {
+  border: none; border-radius: 14px; padding: 12px 18px; cursor: pointer;
+}
+.primary-btn { background: linear-gradient(135deg, #f0aa52, #df7347); color: #20150f; font-weight: 700; }
+.danger-btn { background: rgba(255,91,91,.16); color: #ff9d9d; border: 1px solid rgba(255,91,91,.3); }
+
+.form-grid input, .form-grid textarea, .form-grid select, .search-input {
+  width: 100%; padding: 14px 16px; border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px; background: rgba(14,11,9,.75); color: #f4efe7;
+}
+.form-grid textarea { resize: vertical; }
+.alert.error { padding: 12px 14px; border-radius: 14px; background: rgba(255,91,91,.14); color: #ffb4b4; }
+.auth-switch { margin: 18px 0 0; color: #ccbba8; }
+.auth-switch a, table a, .panel-head a { color: #f0aa52; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 96px; padding: 8px 12px; border-radius: 999px; font-size: .84rem; text-transform: capitalize;
+}
+.badge.pending { background: rgba(240,170,82,.16); color: #ffbd75; }
+.badge.in_progress { background: rgba(104,160,255,.16); color: #8cbbff; }
+.badge.resolved { background: rgba(79,212,129,.16); color: #83f0a8; }
+
+.detail-card, .detail-row { display: grid; gap: 12px; }
+.detail-row span, .response-card span { color: #ccbba8; font-size: .92rem; }
+.response-card {
+  padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { gap: 24px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .hero-card, .section-heading { flex-direction: column; align-items: flex-start; }
+}
